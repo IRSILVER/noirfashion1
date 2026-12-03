@@ -42,7 +42,8 @@ export default async function HomePage() {
             </h1>
             <p className="mt-8 max-w-md text-base leading-relaxed text-brown md:text-lg">{settings.hero_subtitle}</p>
             <div className="mt-11 flex flex-col gap-3 sm:flex-row">
-              <Link href="/merken" className="btn btn-dark">Bekijk de merken <ArrowIcon /></Link>
+              <Link href="/shop" className="btn btn-dark">Shop alles <ArrowIcon /></Link>
+              <Link href="/merken" className="btn btn-outline">Shop op merk</Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[560px] animate-fade-up [animation-delay:150ms]">
@@ -50,6 +51,28 @@ export default async function HomePage() {
             <Image src="/brand/noir-fashion-logo.png" alt="NOIR FASHION logo" width={1254} height={1254} priority
               sizes="(min-width:768px) 560px, 100vw" className="relative h-auto w-full shadow-[0_40px_80px_-40px_rgba(43,33,26,0.45)]" />
           </div>
+        </div>
+      </section>
+
+      {/* TWO WAYS TO SHOP */}
+      <section className="border-b border-line">
+        <div className="container-luxe grid md:grid-cols-2">
+          <Link href="/shop" className="group flex items-end justify-between border-b border-line py-10 md:border-b-0 md:border-r md:pr-10 md:py-14">
+            <div>
+              <p className="eyebrow">Alles in één keer</p>
+              <p className="heading-display mt-3 text-4xl md:text-5xl">Shop alles</p>
+              <p className="mt-3 max-w-xs text-sm text-brown">Alle items van alle merken op één pagina. Scroll en ontdek.</p>
+            </div>
+            <ArrowIcon className="size-6 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />
+          </Link>
+          <Link href="/merken" className="group flex items-end justify-between py-10 md:pl-10 md:py-14">
+            <div>
+              <p className="eyebrow">Kies je favoriet</p>
+              <p className="heading-display mt-3 text-4xl md:text-5xl">Shop op merk</p>
+              <p className="mt-3 max-w-xs text-sm text-brown">Kies een merk en bekijk alleen die collectie.</p>
+            </div>
+            <ArrowIcon className="size-6 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />
+          </Link>
         </div>
       </section>
 
@@ -66,6 +89,22 @@ export default async function HomePage() {
               <p className="font-serif text-lg md:text-xl">{t}</p>
               <p className="mt-1.5 text-xs text-taupe">{s}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* BRANDS */}
+      <section className="container-luxe py-24 md:py-32">
+        <SectionHead eyebrow="Shop op merk" title="Merken" href="/merken" cta="Alle merken" />
+        <div className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-5">
+          {shownBrands.map((b) => (
+            <Link key={b.id} href={`/merken/${b.slug}`}
+              className="group relative flex aspect-[4/3] flex-col items-center justify-center border-b border-r border-line px-4 text-center transition-colors duration-500 hover:bg-noir">
+              <span className="font-serif text-xl leading-tight text-espresso transition-colors duration-500 group-hover:text-ivory md:text-2xl">{b.name}</span>
+              <span className="mt-3 text-[0.6rem] uppercase tracking-[0.26em] text-taupe transition-colors duration-500 group-hover:text-champagne-light">
+                {brandCounts.get(b.id) ? `${brandCounts.get(b.id)} ${brandCounts.get(b.id) === 1 ? "item" : "items"}` : "Binnenkort"}
+              </span>
+            </Link>
           ))}
         </div>
       </section>
@@ -90,27 +129,11 @@ export default async function HomePage() {
       {featured.length > 0 && (
         <section className="bg-sand/60 py-24 md:py-32">
           <div className="container-luxe">
-            <SectionHead eyebrow="Onze selectie" title="Uitgelichte producten" href="/merken" cta="Bekijk de merken" />
+            <SectionHead eyebrow="Onze selectie" title="Trending" href="/shop" cta="Shop alles" />
             <ProductGrid products={featured} />
           </div>
         </section>
       )}
-
-      {/* BRANDS */}
-      <section className="container-luxe py-24 md:py-32">
-        <SectionHead eyebrow="Shop op merk" title="Merken" href="/merken" cta="Alle merken" />
-        <div className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-5">
-          {shownBrands.map((b) => (
-            <Link key={b.id} href={`/merken/${b.slug}`}
-              className="group relative flex aspect-[4/3] flex-col items-center justify-center border-b border-r border-line px-4 text-center transition-colors duration-500 hover:bg-noir">
-              <span className="font-serif text-xl leading-tight text-espresso transition-colors duration-500 group-hover:text-ivory md:text-2xl">{b.name}</span>
-              <span className="mt-3 text-[0.6rem] uppercase tracking-[0.26em] text-taupe transition-colors duration-500 group-hover:text-champagne-light">
-                {brandCounts.get(b.id) ? `${brandCounts.get(b.id)} ${brandCounts.get(b.id) === 1 ? "item" : "items"}` : "Binnenkort"}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* CATEGORIES */}
       {shownCategories.length > 0 && (

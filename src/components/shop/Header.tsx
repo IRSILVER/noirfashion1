@@ -10,8 +10,10 @@ import { Logo } from "./Logo";
 interface NavBrand { name: string; slug: string }
 
 const NAV = [
-  { href: "/zoeken?nieuw=1", label: "Nieuw binnen" },
+  { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop alles" },
   { href: "/merken", label: "Merken", dropdown: true },
+  { href: "/zoeken?nieuw=1", label: "Nieuw binnen" },
   { href: "/over-ons", label: "Over NOIR FASHION" },
   { href: "/contact", label: "Contact" },
 ];
